@@ -3,6 +3,15 @@
 :root {
     --background: #f2f2f7;
     --text: #333;
+    --muted: #666;
+    --link: #01495f;
+}
+
+:root[data-theme="dark"] {
+    --background: #111318;
+    --text: #e8e8ed;
+    --muted: #aaaab3;
+    --link: #8fc9dc;
 }
 
 * { box-sizing: border-box; }
@@ -32,13 +41,18 @@ header {
     text-decoration: none;
 }
 
-nav { display: flex; }
+nav {
+    display: flex;
+    align-items: center;
+}
+
 nav a {
     margin-left: 20px;
     color: var(--text);
     text-decoration: none;
     font-size: 18px;
 }
+
 nav a:hover { text-decoration: underline; }
 
 main { margin-bottom: 40px; }
@@ -192,6 +206,7 @@ h1 {
     .lightbox { padding: 45px 42px; }
     .lightbox figure { max-width: calc(100vw - 84px); }
     .lightbox-arrow { font-size: 38px; }
+    .theme-toggle { width: 32px; height: 32px; margin-left: 0; }
 }
 
 .photo-button img,
@@ -209,3 +224,43 @@ h1 {
     -webkit-user-select: none;
     user-select: none;
 }
+
+body, nav a, .album-card p, .back-button, .album-description { transition: color 300ms ease, background-color 300ms ease; }
+.album-card p, .back-button, .album-description { color: var(--muted); }
+
+.theme-toggle {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    margin-left: 10px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 180ms ease;
+}
+.theme-toggle:hover { transform: rotate(12deg); }
+.theme-toggle:active { transform: scale(.9); }
+.theme-toggle:focus-visible { outline: 1px solid var(--link); outline-offset: 4px; border-radius: 50%; }
+.theme-toggle__orbit,
+.theme-toggle__star { display: none; }
+.theme-toggle svg {
+    position: absolute;
+    inset: 7px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition: opacity 240ms ease, transform 420ms cubic-bezier(.22,.61,.36,1);
+}
+.theme-toggle__sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle__moon { opacity: 0; transform: rotate(-40deg) scale(.72); }
+:root[data-theme="dark"] .theme-toggle__sun { opacity: 0; transform: rotate(80deg) scale(.72); }
+:root[data-theme="dark"] .theme-toggle__moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
