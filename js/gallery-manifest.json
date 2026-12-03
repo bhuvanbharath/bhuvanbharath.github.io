@@ -3,6 +3,11 @@
     "id": "photowalk_blr",
     "title": "Photowalk, Bengaluru",
     "description": "Moments from a photowalk in Bengaluru",
+    "location": {
+      "name": "Bengaluru, India",
+      "lat": 12.9716,
+      "lng": 77.5946
+    },
     "cover": "images/gallery/_previews/photowalk_blr/BBT02879_cover.webp",
     "photos": [
       {
@@ -101,6 +106,11 @@
     "id": "mumbai",
     "title": "Mumbai",
     "description": "Street scenes and moments from Mumbai",
+    "location": {
+      "name": "Mumbai, India",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
     "cover": "images/gallery/_previews/mumbai/DSC_0002 (1)_cover.webp",
     "photos": [
       {
@@ -253,6 +263,11 @@
     "id": "thai",
     "title": "Thailand",
     "description": "People, places and moments from Thailand",
+    "location": {
+      "name": "Thailand",
+      "lat": 15.87,
+      "lng": 100.9925
+    },
     "cover": "images/gallery/_previews/thai/BBT08797_cover.webp",
     "photos": [
       {
