@@ -10,25 +10,27 @@ API_ROOT = "https://api.raindrop.io/rest/v1/raindrops"
 OUTPUT = Path("js/raindrop-links.json")
 
 
-def fetch_raindrops(token: str, collection_id: str) -> list[dict]:
+def api_request(token: str, url: str) -> dict:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/json",
+            "User-Agent": "bhuvanbharath.github.io Raindrop sync",
+        },
+    )
+
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def fetch_collection(token: str, collection_id: str) -> list[dict]:
     items = []
     page = 0
 
     while True:
         query = urllib.parse.urlencode({"perpage": 50, "page": page})
-        url = f"{API_ROOT}/{collection_id}?{query}"
-        request = urllib.request.Request(
-            url,
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Accept": "application/json",
-                "User-Agent": "bhuvanbharath.github.io Raindrop sync",
-            },
-        )
-
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = json.load(response)
-
+        payload = api_request(token, f"{API_ROOT}/{collection_id}?{query}")
         batch = payload.get("items", [])
         items.extend(batch)
 
@@ -40,6 +42,12 @@ def fetch_raindrops(token: str, collection_id: str) -> list[dict]:
             raise RuntimeError("Raindrop pagination limit reached (100 pages)")
 
     return items
+
+
+def fetch_raindrops(token: str, collection_id: str) -> list[dict]:
+    if collection_id in {"0", "-1", ""}:
+        return fetch_collection(token, "-1")
+    return fetch_collection(token, collection_id)
 
 
 def normalize(items: list[dict]) -> list[dict]:
