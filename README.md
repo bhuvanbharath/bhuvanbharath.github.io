@@ -8,7 +8,7 @@ The `links.html` page is populated at GitHub Actions build time. Raindrop creden
 2. Create a test token for the app.
 3. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
 4. Add a repository secret named `RAINDROP_TEST_TOKEN` containing the test token.
-5. Add the collection ID under repository secrets as `RAINDROP_COLLECTION_ID`. Use Raindrop's all-bookmarks ID `-1` to sync every collection, or use a specific numeric collection ID. Use `0` only for Raindrop's unsorted collection.
+5. Optionally add a repository variable named `RAINDROP_COLLECTION_ID` containing a collection ID. Leave it unset to sync collection `0`, which means all Raindrops available to the token.
 6. Run the **Sync Raindrop links** workflow manually from the Actions tab.
 
 The workflow runs daily at 03:17 UTC and commits `js/raindrop-links.json` when the data changes.
