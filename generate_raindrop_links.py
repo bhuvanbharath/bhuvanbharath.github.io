@@ -78,7 +78,7 @@ def normalize(items: list[dict]) -> list[dict]:
 
 def main() -> int:
     token = os.getenv("RAINDROP_TEST_TOKEN", "").strip()
-    collection_id = os.getenv("RAINDROP_COLLECTION_ID", "0").strip() or "0"
+    collection_id = os.getenv("RAINDROP_COLLECTION_ID", "-1").strip() or "-1"
 
     if not token:
         print("RAINDROP_TEST_TOKEN is not set; cannot sync Raindrop links.", file=sys.stderr)

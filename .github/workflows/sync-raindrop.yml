@@ -28,7 +28,7 @@ jobs:
       - name: Fetch Raindrop links
         env:
           RAINDROP_TEST_TOKEN: ${{ secrets.RAINDROP_TEST_TOKEN }}
-          RAINDROP_COLLECTION_ID: ${{ vars.RAINDROP_COLLECTION_ID }}
+          RAINDROP_COLLECTION_ID: ${{ secrets.RAINDROP_COLLECTION_ID }}
         run: python generate_raindrop_links.py
 
       - name: Commit link manifest
