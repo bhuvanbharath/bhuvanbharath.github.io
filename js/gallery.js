@@ -52,6 +52,9 @@ const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
 const lightboxCaption = document.querySelector("#lightbox-caption");
 
+let currentAlbum = null;
+let currentPhotoIndex = 0;
+
 function escapeHash(value) {
     return encodeURIComponent(value);
 }

@@ -2,19 +2,16 @@
   {
     "id": "photowalk_blr",
     "title": "Photowalk, Bengaluru",
-    "description": "Moments from a photowalk in Bengaluru",
-    "location": { "name": "Bengaluru, India", "lat": 12.9716, "lng": 77.5946 }
+    "description": "Moments from a photowalk in Bengaluru"
   },
   {
     "id": "mumbai",
     "title": "Mumbai",
-    "description": "Street scenes and moments from Mumbai",
-    "location": { "name": "Mumbai, India", "lat": 19.0760, "lng": 72.8777 }
+    "description": "Street scenes and moments from Mumbai"
   },
   {
     "id": "thai",
     "title": "Thailand",
-    "description": "People, places and moments from Thailand",
-    "location": { "name": "Thailand", "lat": 15.8700, "lng": 100.9925 }
+    "description": "People, places and moments from Thailand"
   }
 ]

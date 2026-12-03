@@ -74,8 +74,6 @@ h1 {
     line-height: 1.6;
 }
 
-.gallery-heading { margin-bottom: 24px; }
-
 .album-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -116,7 +114,7 @@ h1 {
 
 .album-card p {
     margin: 0;
-    color: var(--muted);
+    color: #666;
     font-size: 16px;
 }
 
@@ -126,14 +124,14 @@ h1 {
     margin-bottom: 18px;
     border: 0;
     background: transparent;
-    color: var(--muted);
+    color: #666;
     cursor: pointer;
     font: inherit;
     padding: 0;
 }
 
 .back-button:hover { color: var(--text); }
-.album-description { margin: -14px 0 26px; color: var(--muted); }
+.album-description { margin: -14px 0 26px; color: #666; }
 
 .photo-grid {
     columns: 3;
@@ -219,6 +217,7 @@ h1 {
     .lightbox { padding: 45px 42px; }
     .lightbox figure { max-width: calc(100vw - 84px); }
     .lightbox-arrow { font-size: 38px; }
+    .theme-toggle { width: 32px; height: 32px; margin-left: 0; }
 }
 
 .photo-button img,
@@ -238,6 +237,7 @@ h1 {
 }
 
 body, nav a, .album-card p, .back-button, .album-description { transition: color 300ms ease, background-color 300ms ease; }
+.album-card p, .back-button, .album-description { color: var(--muted); }
 
 .theme-toggle {
     position: relative;
